@@ -1,0 +1,6 @@
+AVATAR_PATH= Absolute file path for the avatar resource handler
+AVATAR_SERVICE_PATH= Path for the avatar resource handler.
+DATASOURCE_URL= JDBC Connection url
+DATASOURCE_CRED= DB credentials
+AUTH0_ISSUER=https: Auth0 issuer url
+AUTH0_AUD= Auth0 audience

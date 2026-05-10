@@ -1,0 +1,91 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a routerLink="/">SocialApp</a>
+    </div>
+    @if (isAuthenticated) {
+      <div class="nav-links">
+        <a routerLink="/home/all">Home</a>
+        <a routerLink="/home/feed">My Feed</a>
+        <a routerLink="/create-post">Create Post</a>
+      </div>
+    }
+    <div class="nav-actions">
+      @if (isAuthenticated && currUserId) {
+        <div class="user-menu">
+          <div class="notifications-wrapper">
+            <button
+              (click)="togglePendingDropdown()"
+              [class.has-pending]="pendingRequests.length > 0"
+              class="btn-notifications">
+              <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                   stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              @if (pendingRequests.length > 0) {
+                <span class="notification-badge">{{ pendingRequests.length }}</span>
+              }
+            </button>
+
+            @if (showPendingDropdown) {
+              <div class="pending-dropdown">
+                <div class="dropdown-header">
+                  <h3>Follow Requests</h3>
+                  <button (click)="togglePendingDropdown()" class="btn-close">×</button>
+                </div>
+
+                @if (pendingRequests.length > 0) {
+                  <div class="pending-list">
+                    @for (request of pendingRequests; track request.userId) {
+                      <div class="pending-item">
+                        <a routerLink="/profile/{{request.userId}}"><img
+                          [alt]="request.username" class="pending-avatar"
+                          src="http://localhost:8080{{request.avatarUrl}}"></a>
+                        <div class="pending-info">
+                          <span class="pending-username">{{ request.username }}</span>
+                          <div class="pending-actions">
+                            <button
+                              (click)="acceptRequest(request.userId)"
+                              class="btn-accept">
+                              Accept
+                            </button>
+                            <button
+                              (click)="rejectRequest(request.userId)"
+                              class="btn-reject">
+                              Reject
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <div class="empty-requests">
+                    <p>No pending requests</p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          <a class="btn-profile" routerLink="/profile/{{currUserId}}">
+            <span class="avatar">
+              <img alt="Profile" src="{{avatarUrl}}"/>
+            </span>
+            Profile
+          </a>
+          <button (click)="logout()" class="btn-logout">
+            Log Out
+          </button>
+        </div>
+      } @else {
+        <div>
+          <button (click)="login()" class="btn-login">
+            Log In
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</nav>

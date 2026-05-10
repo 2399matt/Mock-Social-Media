@@ -1,0 +1,47 @@
+<div class="comment-section">
+  <!-- Comment Form -->
+  <div class="comment-form">
+    <div class="comment-input-wrapper">
+      <input
+        [formControl]="newComment"
+        class="comment-input"
+        placeholder="Write a comment..."
+        type="text">
+      <button
+        (click)="onSubmit()"
+        [disabled]="newComment.invalid"
+        class="btn-submit-comment">
+        Post
+      </button>
+    </div>
+    @if (newComment.hasError('required') && newComment.touched) {
+      <span class="error-message">Comment cannot be empty</span>
+    }
+    @if (newComment.hasError('maxlength') && newComment.touched) {
+      <span class="error-message">Comment cannot exceed 255 characters</span>
+    }
+  </div>
+
+  @if (comments.length > 0) {
+    <div class="comments-list">
+      @for (comment of comments; track comment.id) {
+        <div class="comment-item">
+          <img
+            [alt]="comment.username"
+            [src]="'http://localhost:8080' + comment.avatarUrl"
+            class="comment-avatar">
+          <div class="comment-content">
+            <div class="comment-header">
+              <span class="comment-username">{{ comment.username }}</span>
+            </div>
+            <div class="comment-body">{{ comment.body }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-comments">
+      No comments yet.
+    </div>
+  }
+</div>

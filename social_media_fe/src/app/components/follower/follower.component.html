@@ -1,0 +1,43 @@
+<div class="follower-container">
+
+  <div class="follower-section">
+    <div class="section-header">
+      <span class="section-title">Followers</span>
+      <span class="section-count">{{ followers.length }}</span>
+    </div>
+
+    @if (followers.length > 0) {
+      <div class="follower-list">
+        @for (follower of followers; track follower.userId) {
+          <a class="follower-item" routerLink="/profile/{{follower.userId}}">
+            <img [alt]="follower.username" [src]="'http://localhost:8080'+follower.avatarUrl" class="follower-avatar">
+            <span class="follower-name">{{ follower.username }}</span>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="empty-message">No followers yet</div>
+    }
+  </div>
+
+  <div class="follower-section">
+    <div class="section-header">
+      <span class="section-title">Following</span>
+      <span class="section-count">{{ following.length }}</span>
+    </div>
+
+    @if (following.length > 0) {
+      <div class="follower-list">
+        @for (user of following; track user.userId) {
+          <a class="follower-item" routerLink="/profile/{{user.userId}}">
+            <img [alt]="user.username" [src]="'http://localhost:8080'+user.avatarUrl" class="follower-avatar">
+            <span class="follower-name">{{ user.username }}</span>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="empty-message">Not following anyone yet</div>
+    }
+  </div>
+</div>
+

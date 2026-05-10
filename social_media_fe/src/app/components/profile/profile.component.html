@@ -1,0 +1,71 @@
+<div class="profile-container">
+  <div class="profile-sidebar">
+    <div class="avatar-section">
+      <div class="avatar-wrapper">
+        <img [src]="activeProfile.avatarUrl" alt="Profile avatar" class="profile-avatar">
+      </div>
+
+      @if (isOwnProfile) {
+        <div class="avatar-upload">
+          <input (change)="onFileUpload($event)" accept="image/*" id="avatar-upload" type="file">
+          <label for="avatar-upload">Change Avatar</label>
+        </div>
+      }
+      @if (!isOwnProfile && !isFollowing()) {
+        <button (click)="sendFollowRequest()" class="btn btn-secondary">Follow User</button>
+      }
+      @if (!isOwnProfile && isFollowing()) {
+        <button (click)="unfollowUser()" class="btn btn-secondary">Unfollow User</button>
+      }
+    </div>
+
+    <div class="profile-info">
+      @if (isOwnProfile && isEditMode) {
+        <div [formGroup]="profileForm">
+          <input formControlName="username" placeholder="Username">
+          <input formControlName="description" placeholder="Description">
+        </div>
+      } @else {
+        <h1 class="profile-username">{{ activeProfile.username }}</h1>
+        <p class="profile-description">{{ activeProfile.description }}</p>
+      }
+    </div>
+
+    @if (isOwnProfile) {
+      <div class="profile-actions">
+        <button (click)="toggleEdit()" class="btn btn-secondary">
+          @if (isEditMode) {
+            Cancel
+          } @else {
+            Edit Profile
+          }
+        </button>
+        @if (isEditMode) {
+          <button (click)="onSubmit()" class="btn btn-primary">Save</button>
+        }
+      </div>
+    }
+
+    @if (activeProfile) {
+      <app-follower
+        [isOwnProfile]="isOwnProfile"
+        [userId]="activeProfile.userId">
+      </app-follower>
+    }
+  </div>
+  <div class="profile-content">
+    <div class="tabs">
+      <button (click)="setActiveTab('user')"
+              [class.active]="activeTab === 'user'"
+              class="btn btn-secondary">
+        Posts
+      </button>
+      <button (click)="setActiveTab('liked')"
+              [class.active]="activeTab === 'liked'"
+              class="btn btn-secondary">
+        Liked
+      </button>
+    </div>
+    <app-post [mode]="activeTab" [userId]="activeProfile.userId"></app-post>
+  </div>
+</div>

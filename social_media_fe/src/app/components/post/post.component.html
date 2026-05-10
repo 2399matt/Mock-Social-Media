@@ -1,0 +1,58 @@
+<div class="posts-container">
+  <div class="posts-header">
+    <input [formControl]="searchTerm" placeholder="Search..">
+  </div>
+  @if (posts.length > 0) {
+    <div class="posts-list">
+      @for (post of posts; track post.id) {
+        <div class="post-card">
+          <div class="post-header">
+            <img [alt]="post.username" [src]="'http://localhost:8080'+post.avatarUrl" class="post-avatar">
+            <div class="post-author-info">
+              <a routerLink="/profile/{{post.userId}}">
+                <div class="post-username">{{ post.username }}</div>
+                <div class="post-timestamp">{{ post.createdAt | date: 'medium' }}</div>
+              </a>
+            </div>
+          </div>
+          <div class="post-content">{{ post.content }}</div>
+          <div class="post-actions">
+            <button (click)="toggleComments(post.id)" class="btn-comments">
+              💬 Comments
+            </button>
+            @if (!usersLikedPosts.includes(post.id)) {
+              <button (click)="likePost(post.id)" class="btn-comments">Like</button>
+            }
+            {{ post.likes }}
+          </div>
+        </div>
+        @if (expandedPostId && expandedPostId == post.id) {
+          <app-comment [postId]="post.id"></app-comment>
+        }
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No posts yet</p>
+    </div>
+  }
+  @if (totalPages >= 1) {
+    <div class="pagination">
+      <button
+        (click)="goToPage(currentPage - 1)"
+        [disabled]="currentPage === 1">
+        Previous
+      </button>
+
+      <span class="pagination-info">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+
+      <button
+        (click)="goToPage(currentPage + 1)"
+        [disabled]="currentPage === totalPages">
+        Next
+      </button>
+    </div>
+  }
+</div>

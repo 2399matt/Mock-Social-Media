@@ -1,0 +1,125 @@
+.post-creator-container {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.post-creator-header {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.post-input-wrapper {
+  margin-bottom: 1rem;
+}
+
+.post-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.75rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #111827;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.post-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.post-input.ng-touched.ng-invalid {
+  border-color: #ef4444;
+}
+
+.post-input::placeholder {
+  color: #9ca3af;
+}
+
+.error-messages {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.error-message::before {
+  content: "⚠";
+  font-size: 1rem;
+}
+
+.post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.character-count {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.character-count.warning {
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+.character-count.error {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.btn-submit {
+  padding: 0.625rem 1.5rem;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+}
+
+.btn-submit:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .post-creator-container {
+    padding: 1rem;
+  }
+
+  .post-footer {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .btn-submit {
+    width: 100%;
+  }
+}

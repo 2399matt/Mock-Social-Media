@@ -1,0 +1,40 @@
+<div class="post-creator-container">
+  <h2 class="post-creator-header">Create a Post</h2>
+
+  <div class="post-input-wrapper">
+    <textarea
+      [formControl]="postContent"
+      class="post-input"
+      placeholder="What's on your mind?"
+      rows="4">
+    </textarea>
+
+    <div class="error-messages">
+      @if (postContent.hasError('required') && postContent.touched) {
+        <span class="error-message">Content is required!</span>
+      }
+      @if (postContent.hasError('minlength') && postContent.touched) {
+        <span class="error-message">Post must be at least one character!</span>
+      }
+      @if (postContent.hasError('maxlength') && postContent.touched) {
+        <span class="error-message">Post cannot exceed 255 characters!</span>
+      }
+    </div>
+  </div>
+
+  <div class="post-footer">
+    <span
+      [class.error]="postContent.value?.length > 255"
+      [class.warning]="postContent.value?.length > 200"
+      class="character-count">
+      {{ postContent.value?.length || 0 }} / 255
+    </span>
+
+    <button
+      (click)="onSubmit()"
+      [disabled]="postContent.invalid"
+      class="btn-submit">
+      Create Post
+    </button>
+  </div>
+</div>
