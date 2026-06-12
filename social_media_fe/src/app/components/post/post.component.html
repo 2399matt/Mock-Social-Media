@@ -7,7 +7,8 @@
       @for (post of posts; track post.id) {
         <div class="post-card">
           <div class="post-header">
-            <img [alt]="post.username" [src]="'http://localhost:8080'+post.avatarUrl" class="post-avatar">
+            <!--<img [alt]="post.username" [src]="'http://localhost:8080'+post.avatarUrl" class="post-avatar">-->
+            <img [alt]="post.username" [src]="post.avatarUrl" class="post-avatar">
             <div class="post-author-info">
               <a routerLink="/profile/{{post.userId}}">
                 <div class="post-username">{{ post.username }}</div>

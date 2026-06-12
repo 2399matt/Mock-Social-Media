@@ -69,7 +69,7 @@ export class ProfileComponent {
       next: (res) => {
         this.activeProfile = res;
         //FOR DEV!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        this.activeProfile.avatarUrl = 'http://localhost:8080' + this.activeProfile.avatarUrl;
+        //this.activeProfile.avatarUrl = 'http://localhost:8080' + this.activeProfile.avatarUrl;
         this.profileForm = new FormGroup({
           username: new FormControl(this.activeProfile ? this.activeProfile.username : ''),
           description: new FormControl(this.activeProfile ? this.activeProfile.description : ''),
@@ -94,8 +94,8 @@ export class ProfileComponent {
     this.profileService.changeAvatar(this.file).subscribe({
       next: (res) => {
         console.log('file uploaded.');
-        this.activeProfile.avatarUrl = `http://localhost:8080${res.avatarUrl}`;
-        //this.activeProfile.avatarUrl = res.avatarUrl;
+        //this.activeProfile.avatarUrl = `http://localhost:8080${res.avatarUrl}`;
+        this.activeProfile.avatarUrl = res.avatarUrl;
       },
       error: err => console.log(err)
     });

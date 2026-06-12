@@ -41,7 +41,6 @@ public class GlobalHandler {
     }
 
     // for the /follows endpoints
-    //TODO Remove if we end up getting rid of future usage
     @ExceptionHandler(CompletionException.class)
     public ResponseEntity<ErrorResponse> handleCompletionException(CompletionException ex) {
         ErrorResponse response = new ErrorResponse(ex.getMessage(), LocalDateTime.now());

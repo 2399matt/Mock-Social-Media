@@ -1,0 +1,9 @@
+{
+  "backendUrl": "API url",
+  "frontendDir": "path to build /dist",
+  "index": "index file for angular",
+  "port": "port",
+  "refillRate": "Token refill rate for rate limiter",
+  "maxTokens": "maximum tokens per bucket",
+  "cleanupInterval": "Interval for rate limiter to clean up clients"
+}

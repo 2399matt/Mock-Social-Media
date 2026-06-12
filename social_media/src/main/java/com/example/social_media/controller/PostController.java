@@ -44,7 +44,7 @@ public class PostController {
     @GetMapping("/{userId}")
     public ResponseEntity<Page<PostDTO>> fetchPostsForProfile(@PathVariable String userId, Pageable pageable) {
         Page<PostDTO> posts = postService.FindPostsByUserId(userId, pageable);
-        logger.info("Fetching posts for userId: " + userId);
+        logger.info("Fetching posts for userId: {}", userId);
         logger.info("Posts: {}", posts.getContent());
         return ResponseEntity.ok(posts);
     }
@@ -97,7 +97,6 @@ public class PostController {
     // create comment
     @PostMapping("/{postId}/comments")
     public ResponseEntity<CommentDTO> createComment(@PathVariable Long postId, @Valid @RequestBody CommentRequest request, @AuthenticationPrincipal Jwt jwt) {
-        //TODO CommentDTO needs to be returned here if we make the array change. SEND IT.
         Profile profile = profileService.findById(jwt.getSubject());
         CommentDTO comment = commentService.save(request, profile, postId);
         return ResponseEntity.status(HttpStatus.CREATED).body(comment);
