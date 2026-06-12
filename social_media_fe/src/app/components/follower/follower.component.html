@@ -10,7 +10,7 @@
       <div class="follower-list">
         @for (follower of followers; track follower.userId) {
           <a class="follower-item" routerLink="/profile/{{follower.userId}}">
-            <img [alt]="follower.username" [src]="'http://localhost:8080'+follower.avatarUrl" class="follower-avatar">
+            <img [alt]="follower.username" [src]="follower.avatarUrl" class="follower-avatar">
             <span class="follower-name">{{ follower.username }}</span>
           </a>
         }
@@ -30,7 +30,7 @@
       <div class="follower-list">
         @for (user of following; track user.userId) {
           <a class="follower-item" routerLink="/profile/{{user.userId}}">
-            <img [alt]="user.username" [src]="'http://localhost:8080'+user.avatarUrl" class="follower-avatar">
+            <img [alt]="user.username" [src]="user.avatarUrl" class="follower-avatar">
             <span class="follower-name">{{ user.username }}</span>
           </a>
         }

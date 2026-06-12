@@ -26,6 +26,8 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/avatars/**")
-                .addResourceLocations(avatarPath);
+                .addResourceLocations(avatarPath)
+                //setting cache period here to avoid accidental ddos
+                .setCachePeriod(3600);
     }
 }
